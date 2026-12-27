@@ -40,7 +40,8 @@ type Report struct {
 	Notes []string `json:"notes"`
 }
 
-// CheckOptions configures RunCheck. Use DefaultCheckOptions for the command line's defaults.
+// CheckOptions configures RunCheck. The command line defaults to Agent "*", Limit 100 and
+// MaxURLs 1000.
 type CheckOptions struct {
 	Site  string
 	Agent string
@@ -51,11 +52,6 @@ type CheckOptions struct {
 	Limit int
 	// MaxURLs is the most listed URLs to fetch; the rest are counted but not fetched.
 	MaxURLs int
-}
-
-// DefaultCheckOptions are the command line's defaults for site.
-func DefaultCheckOptions(site string) CheckOptions {
-	return CheckOptions{Site: site, Agent: "*", Limit: 100, MaxURLs: 1000}
 }
 
 // UsageError is a command line or URL the tool can't use. The run exits 2.
